@@ -229,6 +229,14 @@ def glow(screen):
     big = pygame.transform.smoothscale(small, (W, H))
     screen.blit(big, (0, 0), special_flags=pygame.BLEND_RGB_ADD)
 
+def draw_love_you(screen):
+    font = pygame.font.SysFont("DejaVu Sans", 52)
+    text = font.render("love you", True, (255, 105, 180))
+    shadow = font.render("love you", True, (90, 20, 55))
+    rect = text.get_rect(center=(W // 2, H - 72))
+    screen.blit(shadow, rect.move(2, 3))
+    screen.blit(text, rect)
+
 def main():
     pygame.init()
 
@@ -240,6 +248,7 @@ def main():
         render(float(sys.argv[2]), buf)
         pygame.surfarray.blit_array(screen, buf)
         glow(screen)
+        draw_love_you(screen)
         pygame.image.save(screen, sys.argv[3])
         return
     screen = pygame.display.set_mode((W, H))
@@ -261,6 +270,7 @@ def main():
         render(t, buf)
         pygame.surfarray.blit_array(screen, buf)
         glow(screen)
+        draw_love_you(screen)
         pygame.display.flip()
 
 if __name__ == "__main__":
