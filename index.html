@@ -33,62 +33,11 @@
         object-fit: contain;
         touch-action: manipulation;
       }
-      button {
-        position: absolute;
-        right: max(14px, env(safe-area-inset-right));
-        bottom: max(14px, env(safe-area-inset-bottom));
-        width: 46px;
-        height: 46px;
-        border: 1px solid rgba(255, 255, 255, 0.25);
-        border-radius: 50%;
-        background: rgba(255, 255, 255, 0.12);
-        color: white;
-        font-size: 16px;
-        backdrop-filter: blur(8px);
-        cursor: pointer;
-      }
-      button:focus-visible {
-        outline: 2px solid white;
-        outline-offset: 3px;
-      }
     </style>
   </head>
   <body>
     <main>
-      <img id="flower" src="frames/0.jpg" alt="A glowing animated flower" />
-      <button id="toggle" type="button" aria-label="Pause animation">II</button>
+      <img src="animation.webp" alt="A glowing animated flower" fetchpriority="high" />
     </main>
-    <script>
-      const image = document.getElementById("flower");
-      const toggle = document.getElementById("toggle");
-      const frameCount = 36;
-      let frame = 0;
-      let timer = null;
-
-      for (let i = 0; i < frameCount; i++) {
-        const preload = new Image();
-        preload.src = `frames/${i}.jpg`;
-      }
-
-      function play() {
-        clearInterval(timer);
-        timer = setInterval(() => {
-          frame = (frame + 1) % frameCount;
-          image.src = `frames/${frame}.jpg`;
-        }, 500);
-        toggle.textContent = "II";
-        toggle.setAttribute("aria-label", "Pause animation");
-      }
-
-      function pause() {
-        clearInterval(timer);
-        timer = null;
-        toggle.textContent = ">";
-        toggle.setAttribute("aria-label", "Play animation");
-      }
-
-      toggle.addEventListener("click", () => timer ? pause() : play());
-      play();
-    </script>
   </body>
 </html>
