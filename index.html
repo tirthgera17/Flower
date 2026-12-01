@@ -39,19 +39,33 @@
         bottom: 5.625%;
         transform: translateX(-50%);
         margin: 0;
-        color: #ff69b4;
-        font-size: min(7.222vw, 4.0625vh);
-        font-weight: 700;
+        color: #ff79b7;
+        font-family: "Apple Chancery", "Segoe Script", "Brush Script MT", cursive;
+        font-size: min(6.667vw, 3.75vh);
+        font-style: italic;
+        font-weight: 600;
         line-height: 1;
-        text-shadow: 2px 3px 0 #5a1437;
+        white-space: nowrap;
+        text-shadow: 0 0 8px rgba(255, 91, 166, 0.8), 0 2px 3px #5a1437;
         pointer-events: none;
       }
+      .love-you::before,
+      .love-you::after {
+        color: #ffb6d5;
+        content: "♥";
+        font-family: Georgia, serif;
+        font-size: 0.65em;
+        font-style: normal;
+        vertical-align: 0.18em;
+      }
+      .love-you::before { margin-right: 0.45em; }
+      .love-you::after { margin-left: 0.45em; }
     </style>
   </head>
   <body>
     <main>
-      <img src="animation.webp?v=5" alt="A glowing animated flower" fetchpriority="high" />
-      <p class="love-you">love you</p>
+      <img src="animation.webp?v=6" alt="A glowing animated flower" fetchpriority="high" />
+      <p class="love-you">I Love You</p>
     </main>
   </body>
 </html>
